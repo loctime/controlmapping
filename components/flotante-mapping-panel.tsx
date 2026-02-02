@@ -331,7 +331,7 @@ export function FloatingMappingPanel({
         name: mappingName.trim(),
       })
 
-      console.log("Mapeo guardado exitosamente:", mappingName.trim())
+      console.log("Configuración guardada exitosamente:", mappingName.trim())
       setShowSaveDialog(false)
       setMappingName("")
       
@@ -339,8 +339,8 @@ export function FloatingMappingPanel({
         onSave(instance)
       }
     } catch (error) {
-      console.error("Error al guardar mapeo:", error)
-      alert("Error al guardar el mapeo. Por favor, intenta nuevamente.")
+      console.error("Error al guardar configuración:", error)
+      alert("Error al guardar la configuración. Por favor, intenta nuevamente.")
     } finally {
       setIsSaving(false)
     }
@@ -365,7 +365,7 @@ export function FloatingMappingPanel({
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="font-medium text-sm">🧩 Mapeo de campos</span>
+              <span className="font-medium text-sm">🧩 Configuración de campos</span>
               <span className="text-xs opacity-90">{mappedFields}/{totalFields}</span>
             </div>
             {mode === "mappingHeader" && (
@@ -401,7 +401,7 @@ export function FloatingMappingPanel({
             </div>
           )}
 
-          {/* Mapeo de Header Fields */}
+          {/* Configuración de Header Fields */}
           {mode === "mappingHeader" && currentHeaderField && (
             <>
               {/* Campo activo - elemento más visible */}
@@ -477,7 +477,7 @@ export function FloatingMappingPanel({
               {/* Resumen de campos mapeados */}
               {mappedHeaderFields.length > 0 && (
                 <div className="pt-2 border-t border-border/50">
-                  <p className="text-xs text-muted-foreground mb-1.5 font-medium">Resumen de campos mapeados</p>
+                  <p className="text-xs text-muted-foreground mb-1.5 font-medium">Resumen de campos configurados</p>
                   <div className="space-y-1">
                     {visibleMappedFields.map((field, idx) => (
                       <p key={idx} className="text-xs text-muted-foreground leading-relaxed">
@@ -500,7 +500,7 @@ export function FloatingMappingPanel({
             </>
           )}
 
-          {/* Mapeo de Table Columns */}
+          {/* Configuración de Table Columns */}
           {mode === "mappingTable" && currentTableField && (
             <>
               {/* Campo activo - elemento más visible */}
@@ -574,7 +574,7 @@ export function FloatingMappingPanel({
               {/* Resumen de campos mapeados */}
               {mappedHeaderFields.length > 0 && (
                 <div className="pt-2 border-t border-border/50">
-                  <p className="text-xs text-muted-foreground mb-1.5 font-medium">Resumen de campos mapeados</p>
+                  <p className="text-xs text-muted-foreground mb-1.5 font-medium">Resumen de campos configurados</p>
                   <div className="space-y-1">
                     {visibleMappedFields.map((field, idx) => (
                       <p key={idx} className="text-xs text-muted-foreground leading-relaxed">
@@ -603,14 +603,14 @@ export function FloatingMappingPanel({
               <div className="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-green-500/10 border border-green-500/20">
                 <div className="w-1.5 h-1.5 rounded-full bg-green-500 shrink-0"></div>
                 <p className="text-sm font-medium text-foreground">
-                  ✅ Mapeo completado
+                  ✅ Configuración completada
                 </p>
               </div>
 
               {/* Resumen de campos mapeados */}
               {mappedHeaderFields.length > 0 && (
                 <div className="pt-2 border-t border-border/50">
-                  <p className="text-xs text-muted-foreground mb-1.5 font-medium">Resumen de campos mapeados</p>
+                  <p className="text-xs text-muted-foreground mb-1.5 font-medium">Resumen de campos configurados</p>
                   <div className="space-y-1">
                     {visibleMappedFields.map((field, idx) => (
                       <p key={idx} className="text-xs text-muted-foreground leading-relaxed">
@@ -638,7 +638,7 @@ export function FloatingMappingPanel({
                     className="w-full h-8 text-sm"
                     onClick={handleSaveMappingClick}
                   >
-                    Guardar mapeo
+                    Guardar configuración
                   </Button>
                 </div>
               ) : (
@@ -651,11 +651,11 @@ export function FloatingMappingPanel({
             </>
           )}
 
-          {/* Diálogo para ingresar nombre del mapeo */}
+          {/* Diálogo para ingresar nombre de la configuración */}
           {showSaveDialog && (
             <div className="pt-2 border-t border-border/50">
               <div className="space-y-2">
-                <p className="text-xs font-medium text-foreground">Nombre del mapeo</p>
+                <p className="text-xs font-medium text-foreground">Nombre de la configuración</p>
                 <Input
                   type="text"
                   placeholder="Ej: Auditoría Casa Blanca - Enero 2024"

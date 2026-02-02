@@ -456,15 +456,15 @@ export default function MappingPage() {
       <div className="flex-1 flex flex-col overflow-hidden">
         {!excelData ? (
           <div className="flex-1 flex flex-col items-center justify-center p-8 space-y-6">
-            {/* Selector de Schema */}
+            {/* Selector de Categoría */}
             <Card className="p-6 w-full max-w-md">
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="schema-select" className="text-base font-semibold">
-                    Schema
+                    Categoría
                   </Label>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Seleccioná el schema que querés usar para mapear tu Excel
+                    Seleccioná la categoría que querés usar para configurar tu Excel
                   </p>
                 </div>
                 <Select
@@ -473,12 +473,12 @@ export default function MappingPage() {
                   disabled={isLoadingSchemas}
                 >
                   <SelectTrigger id="schema-select" className="w-full">
-                    <SelectValue placeholder={isLoadingSchemas ? "Cargando schemas..." : "Seleccionar schema"} />
+                    <SelectValue placeholder={isLoadingSchemas ? "Cargando categorías..." : "Seleccionar categoría"} />
                   </SelectTrigger>
                   <SelectContent>
                     {availableSchemas.length === 0 && !isLoadingSchemas && (
                       <SelectItem value="no-schemas" disabled>
-                        No hay schemas disponibles
+                        No hay categorías disponibles
                       </SelectItem>
                     )}
                     {availableSchemas.map((schema) => (
@@ -503,13 +503,13 @@ export default function MappingPage() {
                 )}
                 {!selectedSchemaId && (
                   <p className="text-sm text-muted-foreground text-center py-4">
-                    Seleccioná un schema para comenzar
+                    Seleccioná una categoría para comenzar
                   </p>
                 )}
               </div>
             </Card>
             
-            {/* Zona de carga de archivo - deshabilitada si no hay schema */}
+            {/* Zona de carga de archivo - deshabilitada si no hay categoría */}
             <div className="w-full max-w-md">
               <FileUploadZone 
                 onFileSelect={handleFileUpload} 
@@ -518,7 +518,7 @@ export default function MappingPage() {
               />
               {!selectedSchemaId && (
                 <p className="text-sm text-muted-foreground text-center mt-2">
-                  Seleccioná un schema para habilitar la carga de archivos
+                  Seleccioná una categoría para habilitar la carga de archivos
                 </p>
               )}
             </div>

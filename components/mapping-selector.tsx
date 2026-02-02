@@ -37,7 +37,7 @@ export function MappingSelector({ selectedMappingId, onMappingSelect }: MappingS
   return (
     <Card className="p-4">
       <div className="space-y-2">
-        <Label htmlFor="mapping-select">Mapeo guardado</Label>
+        <Label htmlFor="mapping-select">Configuración guardada</Label>
         <Select
           value={selectedMappingId || ""}
           onValueChange={(value) => {
@@ -46,12 +46,12 @@ export function MappingSelector({ selectedMappingId, onMappingSelect }: MappingS
           }}
         >
           <SelectTrigger id="mapping-select" disabled={isLoading}>
-            <SelectValue placeholder={isLoading ? "Cargando..." : "Seleccionar un mapeo"} />
+            <SelectValue placeholder={isLoading ? "Cargando..." : "Seleccionar una configuración"} />
           </SelectTrigger>
           <SelectContent>
             {mappings.length === 0 && !isLoading && (
               <SelectItem value="no-mappings" disabled>
-                No hay mapeos guardados
+                No hay configuraciones guardadas
               </SelectItem>
             )}
             {mappings.map((mapping) => (
@@ -64,7 +64,7 @@ export function MappingSelector({ selectedMappingId, onMappingSelect }: MappingS
         {selectedMapping && (
           <div className="text-sm text-muted-foreground mt-2 space-y-1">
             <p>
-              <span className="font-medium">Schema:</span> {selectedMapping.schemaId} (v{selectedMapping.schemaVersion})
+              <span className="font-medium">Categoría:</span> {selectedMapping.schemaId} (v{selectedMapping.schemaVersion})
             </p>
             <p>
               <span className="font-medium">Campos de encabezado:</span> {selectedMapping.headerMappings.length}
@@ -78,4 +78,3 @@ export function MappingSelector({ selectedMappingId, onMappingSelect }: MappingS
     </Card>
   )
 }
-

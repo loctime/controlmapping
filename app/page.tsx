@@ -99,7 +99,7 @@ export default function Home() {
 
             {/* Descripción */}
             <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-sm">
-              Procesa múltiples archivos Excel usando mapeos guardados y genera reportes
+              Procesa múltiples archivos Excel usando configuraciones guardadas y genera reportes
             </p>
 
             {/* Botón CTA */}

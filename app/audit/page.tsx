@@ -31,14 +31,14 @@ export default function AuditPage() {
       try {
         const template = await getSchemaTemplate(mapping.schemaId)
         if (!template) {
-          setError(`No se encontró el schema template para ${mapping.schemaId}`)
+          setError(`No se encontró la categoría para ${mapping.schemaId}`)
           setSchemaTemplate(null)
         } else {
           setSchemaTemplate(template)
         }
       } catch (err) {
         console.error("Error al cargar schema template:", err)
-        setError("Error al cargar el schema template")
+        setError("Error al cargar la categoría")
         setSchemaTemplate(null)
       }
     } else {
@@ -101,7 +101,7 @@ export default function AuditPage() {
   // Función principal de procesamiento
   const processFiles = async () => {
     if (!selectedMapping || !schemaTemplate || files.length === 0) {
-      setError("Por favor seleccioná un mapeo y al menos un archivo Excel")
+      setError("Por favor seleccioná una configuración y al menos un archivo Excel")
       return
     }
 
@@ -162,7 +162,7 @@ export default function AuditPage() {
               <p className="font-medium text-foreground">Procesar archivos</p>
               <p className="text-sm text-muted-foreground">
                 {files.length} archivo{files.length !== 1 ? "s" : ""} seleccionado{files.length !== 1 ? "s" : ""}
-                {selectedMapping && ` • Mapeo: ${selectedMapping.name}`}
+                {selectedMapping && ` • Configuración: ${selectedMapping.name}`}
               </p>
             </div>
             <Button onClick={processFiles} disabled={!canProcess}>
@@ -189,4 +189,3 @@ export default function AuditPage() {
     </div>
   )
 }
-

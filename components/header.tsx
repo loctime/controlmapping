@@ -140,7 +140,7 @@ export function Header({
                 className="h-8 px-2 gap-1.5"
               >
                 {isMappingPanelOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-                <span className="hidden sm:inline">Mapeo</span>
+                <span className="hidden sm:inline">Configuración</span>
               </Button>
 
               <Button 

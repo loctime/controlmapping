@@ -70,9 +70,9 @@ export function MappingPanel({
 
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-full sm:w-[380px] p-0">
+        <SheetContent side="right" className="w-full sm:w-[380px] p-0">
         <SheetHeader className="px-6 py-4 border-b">
-          <SheetTitle>Mapeo de campos</SheetTitle>
+          <SheetTitle>Configuración de campos</SheetTitle>
           <SheetDescription>
             Seleccioná celdas del Excel para armar pares nombre / valor
           </SheetDescription>
@@ -83,7 +83,7 @@ export function MappingPanel({
           {mode === "idle" && (
             <Card className="p-4 space-y-3">
               <p className="text-sm text-muted-foreground">
-                Empezá un nuevo campo mapeando primero el nombre y luego su valor.
+                Empezá un nuevo campo configurando primero el nombre y luego su valor.
               </p>
               <Button onClick={() => setMode("selectLabel")} className="w-full">
                 ➕ Nuevo campo
@@ -153,7 +153,7 @@ export function MappingPanel({
                   resetDraft()
                 }}
               >
-                Crear mapeo
+                Crear configuración
               </Button>
 
               <Button variant="outline" onClick={resetDraft}>

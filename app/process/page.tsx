@@ -178,7 +178,7 @@ export default function ProcessPage() {
     if (mapping) {
       // Verificar que el mapping pertenezca al schema seleccionado
       if (selectedSchemaId && mapping.schemaId !== selectedSchemaId) {
-        setError(`El mapeo seleccionado pertenece a otro schema (${mapping.schemaId})`)
+        setError(`La configuración seleccionada pertenece a otra categoría (${mapping.schemaId})`)
         setSelectedMapping(null)
         setSchemaTemplate(null)
         return
@@ -187,14 +187,14 @@ export default function ProcessPage() {
       try {
         const template = await getSchemaTemplate(mapping.schemaId)
         if (!template) {
-          setError(`No se encontró el schema template para ${mapping.schemaId}`)
+          setError(`No se encontró la categoría para ${mapping.schemaId}`)
           setSchemaTemplate(null)
         } else {
           setSchemaTemplate(template)
         }
       } catch (err) {
         console.error("Error al cargar schema template:", err)
-        setError("Error al cargar el schema template")
+        setError("Error al cargar la categoría")
         setSchemaTemplate(null)
       }
     } else {
@@ -432,7 +432,7 @@ export default function ProcessPage() {
   // Función principal de procesamiento
   const processFiles = async () => {
     if (!selectedMapping || !schemaTemplate || files.length === 0) {
-      setError("Por favor seleccioná un mapeo y al menos un archivo Excel")
+      setError("Por favor seleccioná una configuración y al menos un archivo Excel")
       return
     }
 
@@ -1010,12 +1010,12 @@ export default function ProcessPage() {
               <h1 className="text-lg font-semibold text-foreground">Procesar Archivos Excel</h1>
             </div>
 
-            {/* Selectores de Schema y Mapeo */}
+            {/* Selectores de Categoría y Configuración */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {/* Selector de Schema */}
+              {/* Selector de Categoría */}
               <div className="space-y-1.5">
                 <Label htmlFor="schema-select-process" className="text-xs font-medium">
-                  Schema
+                  Categoría
                 </Label>
                 <Select
                   value={selectedSchemaId || ""}
@@ -1030,12 +1030,12 @@ export default function ProcessPage() {
                   disabled={isLoadingSchemas}
                 >
                   <SelectTrigger id="schema-select-process" className="w-full">
-                    <SelectValue placeholder={isLoadingSchemas ? "Cargando schemas..." : "Seleccionar schema"} />
+                    <SelectValue placeholder={isLoadingSchemas ? "Cargando categorías..." : "Seleccionar categoría"} />
                   </SelectTrigger>
                   <SelectContent>
                     {availableSchemas.length === 0 && !isLoadingSchemas && (
                       <SelectItem value="no-schemas" disabled>
-                        No hay schemas disponibles
+                        No hay categorías disponibles
                       </SelectItem>
                     )}
                     {availableSchemas.map((schema) => (
@@ -1047,10 +1047,10 @@ export default function ProcessPage() {
                 </Select>
               </div>
               
-              {/* Selector de Mapeo */}
+              {/* Selector de Configuración */}
               <div className="space-y-1.5">
                 <Label htmlFor="mapping-select-process" className="text-xs font-medium">
-                  Mapeo
+                  Configuración
                 </Label>
                 <Select
                   value={selectedMapping?.id || ""}
@@ -1064,22 +1064,22 @@ export default function ProcessPage() {
                     <SelectValue 
                       placeholder={
                         !selectedSchemaId 
-                          ? "Seleccioná un schema primero" 
+                          ? "Seleccioná una categoría primero" 
                           : isLoadingMappings 
-                          ? "Cargando mapeos..." 
-                          : "Seleccionar mapeo"
+                          ? "Cargando configuraciones..." 
+                          : "Seleccionar configuración"
                       } 
                     />
                   </SelectTrigger>
                   <SelectContent>
                     {!selectedSchemaId && (
                       <SelectItem value="no-schema" disabled>
-                        Seleccioná un schema primero
+                        Seleccioná una categoría primero
                       </SelectItem>
                     )}
                     {selectedSchemaId && availableMappings.length === 0 && !isLoadingMappings && (
                       <SelectItem value="no-mappings" disabled>
-                        No hay mapeos guardados para este schema
+                        No hay configuraciones guardadas para esta categoría
                       </SelectItem>
                     )}
                     {availableMappings.map((mapping) => (
@@ -1164,7 +1164,7 @@ export default function ProcessPage() {
                   onClick={processFiles} 
                   disabled={!canProcess}
                   size="sm"
-                  title={!selectedSchemaId ? "Seleccioná un schema primero" : !selectedMapping ? "Seleccioná un mapeo primero" : files.length === 0 ? "Seleccioná al menos un archivo" : ""}
+                  title={!selectedSchemaId ? "Seleccioná una categoría primero" : !selectedMapping ? "Seleccioná una configuración primero" : files.length === 0 ? "Seleccioná al menos un archivo" : ""}
                 >
                   {isProcessing ? (
                     <>
@@ -1509,7 +1509,7 @@ export default function ProcessPage() {
                   No hay datos procesados todavía
                 </p>
                 <p className="text-sm text-muted-foreground mt-2">
-                  Configurá el schema y mapeo en el header superior, subí archivos Excel y procesalos para ver los resultados aquí.
+                  Configurá la categoría y la configuración en el header superior, subí archivos Excel y procesalos para ver los resultados aquí.
                 </p>
               </div>
             </div>
@@ -1519,4 +1519,3 @@ export default function ProcessPage() {
     </div>
   )
 }
-

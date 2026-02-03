@@ -921,7 +921,7 @@ export function AuditDashboard({ auditFiles }: AuditDashboardProps) {
                 <div className="flex items-center justify-between p-3 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
                   <div>
                     <p className="text-sm font-medium text-green-900 dark:text-green-100">Con Breakdown Completo</p>
-                    <p className="text-xs text-green-700 dark:text-green-300">Todos los campos de cantidad mapeados</p>
+                    <p className="text-xs text-green-700 dark:text-green-300">Todos los campos de cantidad configurados</p>
                   </div>
                   <div className="text-right">
                     <p className="text-2xl font-bold text-green-700 dark:text-green-300">{calidadDatos.conBreakdownCompleto}</p>
@@ -1552,4 +1552,3 @@ export function AuditDashboard({ auditFiles }: AuditDashboardProps) {
     </div>
   )
 }
-

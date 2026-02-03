@@ -41,7 +41,7 @@ export function AuditHeader({ selectedMappingId, onMappingSelect, title = "Dashb
             <h1 className="text-lg font-semibold text-foreground shrink-0">{title}</h1>
             <div className="hidden md:flex items-center gap-2 min-w-0 flex-1 max-w-md">
               <label htmlFor="mapping-select" className="text-sm text-muted-foreground shrink-0 whitespace-nowrap">
-                Mapeo:
+                Configuración:
               </label>
               <Select
                 value={selectedMappingId || ""}
@@ -51,12 +51,12 @@ export function AuditHeader({ selectedMappingId, onMappingSelect, title = "Dashb
                 }}
               >
                 <SelectTrigger id="mapping-select" disabled={isLoading} className="w-full">
-                  <SelectValue placeholder={isLoading ? "Cargando..." : "Seleccionar un mapeo"} />
+                  <SelectValue placeholder={isLoading ? "Cargando..." : "Seleccionar una configuración"} />
                 </SelectTrigger>
                 <SelectContent>
                   {mappings.length === 0 && !isLoading && (
                     <SelectItem value="no-mappings" disabled>
-                      No hay mapeos guardados
+                      No hay configuraciones guardadas
                     </SelectItem>
                   )}
                   {mappings.map((mapping) => (
@@ -88,12 +88,12 @@ export function AuditHeader({ selectedMappingId, onMappingSelect, title = "Dashb
             }}
           >
             <SelectTrigger id="mapping-select-mobile" disabled={isLoading} className="w-full">
-              <SelectValue placeholder={isLoading ? "Cargando..." : "Seleccionar un mapeo"} />
+              <SelectValue placeholder={isLoading ? "Cargando..." : "Seleccionar una configuración"} />
             </SelectTrigger>
             <SelectContent>
               {mappings.length === 0 && !isLoading && (
                 <SelectItem value="no-mappings" disabled>
-                  No hay mapeos guardados
+                  No hay configuraciones guardadas
                 </SelectItem>
               )}
               {mappings.map((mapping) => (
@@ -108,4 +108,3 @@ export function AuditHeader({ selectedMappingId, onMappingSelect, title = "Dashb
     </header>
   )
 }
-

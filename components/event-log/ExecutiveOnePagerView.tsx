@@ -384,7 +384,7 @@ export const ExecutiveOnePagerView: React.FC<ExecutiveOnePagerViewProps> = ({
   }
   
   allEventos.forEach((evento) => {
-    const hora = evento.fecha.getHours()
+    const hora = evento.hour
     if (hora >= 0 && hora < 6) eventosPorFranja["00-06"]++
     else if (hora >= 6 && hora < 12) eventosPorFranja["06-12"]++
     else if (hora >= 12 && hora < 18) eventosPorFranja["12-18"]++

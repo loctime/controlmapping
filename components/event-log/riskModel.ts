@@ -125,7 +125,7 @@ export function computeFactors(eventos: VehiculoEvento[]): RiskFactors {
   }
 
   eventos.forEach((evento) => {
-    const hora = evento.fecha.getHours()
+    const hora = evento.hour
     if (hora >= 0 && hora < 6) franjas["00-06"]++
     else if (hora >= 6 && hora < 12) franjas["06-12"]++
     else if (hora >= 12 && hora < 18) franjas["12-18"]++

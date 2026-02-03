@@ -1,7 +1,9 @@
 // Tipos específicos del dominio de eventos vehiculares
 
 export interface VehiculoEvento {
-  fecha: Date
+  fecha: Date // Mantenido para compatibilidad
+  date: string // Fecha en formato YYYY-MM-DD (normalizada)
+  hour: number // Hora del día como número entero 0-23 (normalizada)
   latitud: number
   longitud: number
   vehiculo: string

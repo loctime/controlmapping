@@ -77,6 +77,80 @@ function convertValue(value: string | number | null, dataType?: DataType): strin
 }
 
 /**
+ * Parsea un string datetime en formato "DD/MM/YYYY HH:mm:ss" y extrae date y hour
+ * Retorna { date: "YYYY-MM-DD", hour: 0-23 } o null si el formato no es válido
+ */
+function parseDateTimeString(value: string | number): { date: string; hour: number } | null {
+  if (typeof value === "number") {
+    // Si es un número (fecha serial de Excel), convertir a Date primero
+    const date = new Date((value - 25569) * 86400 * 1000)
+    if (isNaN(date.getTime())) return null
+    
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, "0")
+    const day = String(date.getDate()).padStart(2, "0")
+    const hour = date.getHours()
+    
+    return {
+      date: `${year}-${month}-${day}`,
+      hour: hour
+    }
+  }
+  
+  if (typeof value !== "string") return null
+  
+  // Formato esperado: "DD/MM/YYYY HH:mm:ss" o variantes
+  // Ejemplo: "22/12/2025 12:08:07"
+  const datetimePattern = /^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{1,2}):(\d{2}):(\d{2})$/
+  const match = value.trim().match(datetimePattern)
+  
+  if (!match) {
+    // Intentar con normalizeDomainDate como fallback para solo fecha
+    const date = normalizeDomainDate(value)
+    if (date) {
+      const year = date.getFullYear()
+      const month = String(date.getMonth() + 1).padStart(2, "0")
+      const day = String(date.getDate()).padStart(2, "0")
+      return {
+        date: `${year}-${month}-${day}`,
+        hour: 0 // Si no hay hora, usar 0
+      }
+    }
+    return null
+  }
+  
+  const day = Number(match[1])
+  const month = Number(match[2])
+  const year = Number(match[3])
+  const hour = Number(match[4])
+  const minute = Number(match[5])
+  const second = Number(match[6])
+  
+  // Validar valores
+  if (hour < 0 || hour > 23) return null
+  if (minute < 0 || minute > 59) return null
+  if (second < 0 || second > 59) return null
+  
+  // Validar fecha
+  const dateObj = new Date(year, month - 1, day, hour, minute, second)
+  if (
+    dateObj.getFullYear() !== year ||
+    dateObj.getMonth() !== month - 1 ||
+    dateObj.getDate() !== day
+  ) {
+    return null
+  }
+  
+  // Formatear fecha como YYYY-MM-DD
+  const dateStr = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`
+  
+  return {
+    date: dateStr,
+    hour: hour
+  }
+}
+
+/**
  * Convierte un valor a Date usando el wrapper de dominio compartido
  * Retorna Date | null para mantener compatibilidad con el código existente
  */
@@ -245,8 +319,13 @@ export function parseVehiculoEventos(
     }
     
     // Extraer y convertir valores según sus tipos
-    const fecha = fechaValues[row]
-      ? (convertValue(fechaValues[row], fechaField?.dataType) as Date | null)
+    // Para el campo fecha, parsear el datetime string y extraer date y hour
+    const fechaRaw = fechaValues[row]
+    const datetimeParsed = fechaRaw ? parseDateTimeString(fechaRaw) : null
+    
+    // Mantener compatibilidad: convertir también a Date usando el método anterior
+    const fecha = fechaRaw
+      ? (convertValue(fechaRaw, fechaField?.dataType) as Date | null)
       : null
     
     const latitud = latitudValues[row]
@@ -262,7 +341,7 @@ export function parseVehiculoEventos(
       : null
     
     // Validar campos requeridos
-    if (fecha === null) {
+    if (datetimeParsed === null || fecha === null) {
       console.warn(`Fila ${row + 1}: Fecha inválida o vacía, omitiendo evento`)
       continue
     }
@@ -274,7 +353,9 @@ export function parseVehiculoEventos(
     
     // Crear el evento
     eventos.push({
-      fecha: fecha as Date,
+      fecha: fecha as Date, // Mantenido para compatibilidad
+      date: datetimeParsed.date, // Fecha normalizada YYYY-MM-DD
+      hour: datetimeParsed.hour, // Hora normalizada 0-23
       latitud: latitud as number,
       longitud: longitud as number,
       vehiculo: vehiculoValues[row] ? String(vehiculoValues[row]).trim() : "",

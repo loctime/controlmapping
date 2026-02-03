@@ -67,7 +67,7 @@ export function EventChartsSection({ eventos }: EventChartsSectionProps) {
     }
 
     eventos.forEach((evento) => {
-      const hora = evento.fecha.getHours()
+      const hora = evento.hour
       for (const franja of franjas) {
         if (hora >= franja.inicio && hora < franja.fin) {
           conteo[franja.nombre]++
